@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Flower Bouquet</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  position: relative;
+}
+
+.background-hearts span {
+  position: absolute;
+  bottom: -100px;
+  color: rgba(255,255,255,0.5);
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.scene {
+  position: relative;
+  width: 400px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bouquet {
+  position: relative;
+  width: 300px;
+  height: 450px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.bouquet:hover {
+  transform: scale(1.05);
+}
+
+.flower {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.petal {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff7eb3, #ff4f81);
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+}
+
+.petal:nth-child(1) {
+  top: 0;
+  left: 22px;
+}
+
+.petal:nth-child(2) {
+  top: 22px;
+  left: 0;
+}
+
+.petal:nth-child(3) {
+  top: 22px;
+  right: 0;
+}
+
+.petal:nth-child(4) {
+  bottom: 0;
+  left: 22px;
+}
+
+.center {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: gold;
+  border-radius: 50%;
+  top: 28px;
+  left: 28px;
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(255,215,0,0.8);
+}
+
+.stem {
+  position: absolute;
+  width: 8px;
+  height: 160px;
+  background: linear-gradient(to bottom, #2e8b57, #14532d);
+  top: 75px;
+  left: 41px;
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.leaf {
+  position: absolute;
+  width: 35px;
+  height: 20px;
+  background: #2e8b57;
+  border-radius: 50% 0 50% 0;
+}
+
+.leaf.left {
+  top: 130px;
+  left: 8px;
+  transform: rotate(-30deg);
+}
+
+.leaf.right {
+  top: 165px;
+  right: 8px;
+  transform: rotate(150deg);
+}
+
+.flower1 {
+  top: 40px;
+  left: 100px;
+}
+
+.flower2 {
+  top: 90px;
+  left: 30px;
+}
+
+.flower3 {
+  top: 90px;
+  right: 30px;
+}
+
+.flower4 {
+  top: 170px;
+  left: 75px;
+}
+
+.flower5 {
+  top: 170px;
+  right: 75px;
+}
+
+.wrapper {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 180px;
+  background: linear-gradient(135deg, #fff1c1, #f3c892);
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  z-index: -2;
+}
+
+.ribbon {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  background: crimson;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.message {
+  position: absolute;
+  bottom: -80px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.show-message {
+  opacity: 1;
+  bottom: -40px;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkleAnim 1s linear forwards;
+}
+
+@keyframes sparkleAnim {
+  from {
+    transform: scale(0) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5) translateY(-50px);
+    opacity: 0;
+  }
+}
+
+.hint {
+  position: absolute;
+  top: 30px;
+  color: white;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+  </style>
+</head>
+<body>
+  <div class="background-hearts"></div>  <div class="hint">Click the bouquet ✨</div>  <div class="scene">
+    <div class="bouquet" id="bouquet"><div class="flower flower1">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="flower flower2">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="flower flower3">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="flower flower4">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="flower flower5">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="wrapper"></div>
+  <div class="ribbon"></div>
+
+  <div class="message" id="message">
+    You make the world bloom 🌸
+  </div>
+</div>
+
+  </div>  <script>
+    const bouquet = document.getElementById('bouquet');
+    const message = document.getElementById('message');
+    const backgroundHearts = document.querySelector('.background-hearts');
+
+    bouquet.addEventListener('click', (e) => {
+      message.classList.toggle('show-message');
+
+      for (let i = 0; i < 25; i++) {
+        createSparkle(e.clientX, e.clientY);
+      }
+    });
+
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+
+      sparkle.style.left = `${x + (Math.random() * 120 - 60)}px`;
+      sparkle.style.top = `${y + (Math.random() * 120 - 60)}px`;
+
+      document.body.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, 1000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+      backgroundHearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 400);
+  </script></body>
+  </html>
